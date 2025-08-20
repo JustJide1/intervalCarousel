@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://kit.fontawesome.com/4d116b11ae.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: rgb(3, 3, 92);
+        height: 90vh;
+        display: flex;
+        align-items: center;
+      }
+
+      main {
+        margin: 0 auto;
+        background-color: rgb(204, 228, 238);
+        width: 25vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 70vh;
+        gap: 15px;
+        box-shadow: 4px 6px 7px 0px rgba(255, 255, 255, 0.25);
+      }
+
+      .mainLogo img {
+        width: 65px;
+      }
+
+      p {
+        background-color: blue;
+        color: skyblue;
+        padding: 3px;
+      }
+      #userPhoto {
+        width: 60%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+      }
+      #userPhoto button {
+        text-align: center;
+        background-color: transparent;
+        border: none;
+      }
+
+      #userPhoto button i {
+        width: 30px;
+      }
+
+      #userPhoto img {
+        width: 40%;
+        border-radius: 50%;
+      }
+
+      #userInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      #userCourse {
+        color: crimson;
+      }
+
+      footer {
+        width: 100%;
+        text-align: center;
+      }
+
+      footer p {
+        width: 90%;
+        margin: 0 auto;
+      }
+
+      .active {
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .active img {
+        width: 100px;
+        height: 100px;
+        /* background-color: aqua; */
+      }
+
+      #display {
+        background-color: brown;
+        width: 500px;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+
+      #display img {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="active">
+      <input
+        type="file"
+        id="myFile"
+        onchange="selectPicture()"
+        accept="image/*"
+        multiple
+      />
+
+      <div id="display">
+        <!-- <img src="levi.webp" alt="" /> -->
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  let picArr = [];
+
+  function selectPicture() {
+    let files = document.getElementById("myFile").files;
+    let picIndex = 0;
+
+    if (!files) {
+      alert("please attach a file");
+      return;
+    }
+
+    for (let index = 0; index < files.length; index++) {
+      let reader = new FileReader();
+      reader.readAsDataURL(files[index]);
+
+      reader.addEventListener("load", (event) => {
+        let result = event.target.result;
+        console.log(event);
+        picArr.push(result);
+
+        if (files.length > 0) {
+          displayImg();
+        }
+        // display.innerHTML += ` <img src = "${result}" />`;
+      });
+    }
+
+    function displayImg() {
+      setInterval(() => {
+        display.innerHTML = ` <img src = "${picArr[picIndex]}" />`;
+        picIndex++;
+
+        if (picIndex === picArr.length) {
+          picIndex = picIndex % picArr.length;
+        }
+      }, 10000);
+    }
+  }
+</script>
